@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#f4c96b" />
+    <title>Safari Math Adventure</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div id="app">
+        <!-- Splash Screen -->
+        <section id="screen-splash" class="screen active">
+            <div class="splash-sky"></div>
+            <div class="splash-sun">☀️</div>
+            <div class="splash-clouds">
+                <span class="cloud cloud-1">☁️</span>
+                <span class="cloud cloud-2">☁️</span>
+                <span class="cloud cloud-3">☁️</span>
+            </div>
+            <div class="splash-title">
+                <span class="title-line">Safari</span>
+                <span class="title-line title-big">Math</span>
+                <span class="title-line">Adventure</span>
+            </div>
+            <button id="splash-play" class="splash-leo" aria-label="Play">
+                <span class="leo-emoji">🦁</span>
+                <span class="splash-tap">TAP TO PLAY</span>
+            </button>
+            <div class="splash-ground"></div>
+        </section>
+
+        <!-- Home / Map Screen -->
+        <section id="screen-home" class="screen">
+            <header class="home-header">
+                <div class="star-counter">
+                    <span class="star-icon">⭐</span>
+                    <span id="total-stars">0</span>
+                </div>
+                <div class="companions" id="companions-row"></div>
+                <button class="mute-btn" id="mute-btn-home" aria-label="Mute">🔊</button>
+            </header>
+            <div class="map-wrap">
+                <svg class="map-path" viewBox="0 0 1400 700" preserveAspectRatio="none">
+                    <path id="map-trail" d="M 60 600 Q 200 500 320 560 T 580 480 T 820 520 T 1080 380 T 1340 200"
+                          stroke="#fff5c2" stroke-width="18" stroke-dasharray="6 18" stroke-linecap="round" fill="none" />
+                </svg>
+                <div class="map-deco">
+                    <span class="deco deco-tree1">🌴</span>
+                    <span class="deco deco-tree2">🌳</span>
+                    <span class="deco deco-tree3">🌴</span>
+                    <span class="deco deco-bush1">🌿</span>
+                    <span class="deco deco-bush2">🌿</span>
+                    <span class="deco deco-rock">🪨</span>
+                    <span class="deco deco-mountain">⛰️</span>
+                </div>
+                <div class="level-nodes" id="level-nodes"></div>
+            </div>
+        </section>
+
+        <!-- Gameplay Screen -->
+        <section id="screen-game" class="screen">
+            <header class="game-header">
+                <button class="home-btn" id="home-btn" aria-label="Home">🏠</button>
+                <div class="level-label">
+                    <span id="level-number">1</span>
+                </div>
+                <div class="question-progress" id="question-progress"></div>
+                <div class="star-counter small">
+                    <span class="star-icon">⭐</span>
+                    <span id="level-stars">0</span>
+                </div>
+                <button class="mute-btn" id="mute-btn-game" aria-label="Mute">🔊</button>
+            </header>
+
+            <div class="leo-sidekick" id="leo-sidekick">
+                <span class="leo-emoji" id="leo-face">🦁</span>
+            </div>
+
+            <main class="game-area">
+                <div class="question-card" id="question-card">
+                    <div class="question-text" id="question-text"></div>
+                    <div class="question-stage" id="question-stage"></div>
+                </div>
+
+                <div class="answer-row" id="answer-row"></div>
+            </main>
+
+            <div class="star-burst" id="star-burst"></div>
+        </section>
+
+        <!-- Level Complete Screen -->
+        <section id="screen-complete" class="screen">
+            <div class="complete-card">
+                <div class="complete-title" id="complete-title">Level Complete!</div>
+                <div class="complete-stars" id="complete-stars">
+                    <span class="big-star">⭐</span>
+                    <span class="big-star">⭐</span>
+                    <span class="big-star">⭐</span>
+                </div>
+                <div class="complete-leo">🦁</div>
+                <button id="complete-continue" class="big-btn continue-btn">
+                    <span>CONTINUE</span>
+                    <span class="btn-arrow">▶</span>
+                </button>
+            </div>
+            <div class="confetti" id="confetti"></div>
+        </section>
+
+        <!-- Boss Intro Screen -->
+        <section id="screen-boss-intro" class="screen">
+            <div class="boss-intro-bg"></div>
+            <div class="boss-intro-card">
+                <div class="boss-intro-label">BOSS</div>
+                <div class="boss-intro-emoji" id="boss-intro-emoji">🐘</div>
+                <button id="boss-intro-start" class="big-btn">
+                    <span>START</span>
+                    <span class="btn-arrow">▶</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Boss Defeat Screen -->
+        <section id="screen-boss-defeat" class="screen">
+            <div class="boss-defeat-card">
+                <div class="complete-title">FRIENDS!</div>
+                <div class="boss-defeat-duo">
+                    <span class="boss-defeat-leo">🦁</span>
+                    <span class="boss-defeat-heart">💛</span>
+                    <span class="boss-defeat-boss" id="boss-defeat-emoji">🐘</span>
+                </div>
+                <div class="complete-stars" id="boss-complete-stars"></div>
+                <button id="boss-defeat-continue" class="big-btn continue-btn">
+                    <span>CONTINUE</span>
+                    <span class="btn-arrow">▶</span>
+                </button>
+            </div>
+            <div class="confetti" id="boss-confetti"></div>
+        </section>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
